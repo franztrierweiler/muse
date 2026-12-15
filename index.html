@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>muse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p id="date" class="date"></p>
+    <div id="waiting" class="waiting" hidden>
+      <p>L'œuvre se dévoilera dans</p>
+      <p id="countdown" class="countdown"></p>
+    </div>
+    <p id="none" class="waiting" hidden>Aucune œuvre aujourd'hui.</p>
+    <div id="stage" class="stage" hidden>
+      <canvas id="scene"></canvas>
+      <button id="play" type="button">Découvrir</button>
+    </div>
+    <div id="poem" class="poem"></div>
+  </main>
+  <script src="src/schedule.js"></script>
+  <script src="src/pixelate.js"></script>
+  <script src="src/timeline.js"></script>
+  <script src="src/scene.js"></script>
+  <script src="src/music.js"></script>
+  <script src="oeuvres/2026-12-15/oeuvre.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
