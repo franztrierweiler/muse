@@ -4,7 +4,7 @@ main { max-width: 900px; margin: 0 auto; padding: 3vh 2vw; display: flex; flex-d
 .date { margin: 0; font-variant: small-caps; letter-spacing: 0.15em; opacity: 0.7; }
 .waiting { text-align: center; font-size: 1.2rem; margin-top: 20vh; }
 .countdown { font-size: 3rem; letter-spacing: 0.1em; font-variant-numeric: tabular-nums; }
-.stage { position: relative; width: 100%; }
+.stage { position: relative; width: 100%; container-type: inline-size; }
 canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 4px; }
 #play {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -13,6 +13,10 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
 }
 #play[hidden] { display: none; }
 #play.replay { top: auto; bottom: 4%; left: auto; right: 3%; transform: none; font-size: 0.95rem; opacity: 0.85; }
-.poem { min-height: 6em; text-align: center; font-style: italic; font-size: clamp(1rem, 2.4vw, 1.35rem); line-height: 1.6; opacity: 0; transition: opacity 2.5s; }
+.poem { /* sur le mur vide, en haut à gauche du tableau */
+  position: absolute; left: 3.5%; top: 7%; width: 36%;
+  font-style: italic; font-size: 2.5cqw; line-height: 1.5; text-shadow: 0 0 0.6em #000;
+  opacity: 0; transition: opacity 2.5s; pointer-events: none;
+}
 .poem.visible { opacity: 1; }
 .poem p { margin: 0; }

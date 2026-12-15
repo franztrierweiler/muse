@@ -8,12 +8,12 @@ Première œuvre : un portrait (photo fournie), révélé le 15/12/2026 à 21h00
 ## Objectifs
 
 - Une scène animée d'environ 60 s dans le navigateur :
-  1. **Porte (≈ 8 s)** — petite porte marron, très jolie, au fond, à côté d'un cadre vide. Elle s'ouvre ; un artiste stylisé entre en portant une pile de morceaux de couleur.
-  2. **Gros pixels (≈ 20 s)** — l'artiste colle de gros carrés de couleur rangée par rangée : le portrait apparaît fortement pixellisé (≈ 16 blocs de large). Pour le haut du tableau, il va chercher une échelle et monte.
+  1. **Porte (≈ 8 s)** — petite porte marron, très jolie (arche de pierres, planches, ferrures, hublot éclairé, couronne de Noël, lanterne), au fond, à côté d'un cadre vide. Elle s'ouvre ; un artiste stylisé entre en portant une pile de morceaux de couleur.
+  2. **Gros pixels (≈ 20 s)** — l'artiste va chercher l'échelle, barbouille d'abord le tableau de colle avec un pinceau, de haut en bas, puis colle de gros carrés de couleur rangée par rangée : le portrait apparaît fortement pixellisé (≈ 16 blocs de large). Pour le haut du tableau, il va chercher une échelle et monte.
   3. **Affinage (≈ 30 s)** — avec des ciseaux, il découpe des carrés plus petits et les colle zone par zone : l'image atteint une pixellisation moyenne (≈ 64 blocs de large).
   4. **Fin (quelques s)** — l'artiste recule et contemple le tableau terminé.
 - Le tableau mesure environ trois fois la hauteur de l'artiste.
-- Le poème (texte fourni plus tard) s'affiche sous le tableau, du premier pixel jusqu'à la fin.
+- Le poème s'affiche sur le mur, en haut à gauche du tableau, du premier pixel jusqu'à la fin.
 - Musique : début du Nocturne op. 9 n° 2 de Chopin (domaine public), lent et doux, sur toute la minute.
 
 ## Non-objectifs
