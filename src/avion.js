@@ -1,5 +1,5 @@
 // Deuxième œuvre : un petit avion à hélices décolle d'un aérodrome, survole la montagne,
-// traverse les nuages, redescend, trace un cœur de fumée (achevé à 30 s) puis disparaît.
+// traverse les nuages, redescend, trace au fumigène un cœur en deux passes (achevé à 30 s) puis disparaît.
 // draw(t) est une fonction pure du temps (s). Monde en pixels, sol à GY ; la caméra suit l'avion.
 (function (root) {
   const W = 320, H = 200, GY = 180;
@@ -9,7 +9,11 @@
     [548, 96], [575, 120], [600, 140], [640, 180]];
   const CLOUDS = { x0: 690, x1: 960, y0: 22, y1: 72 };
   const HEART = { x: 1180, y: 50, k: 3.2, from: 22, to: 30 }; // (x, y) : creux du cœur
-  const VANISH = [30, 34];
+  // Le fumigène sort de la queue : la fumée suit l'avion avec LAG secondes de retard.
+  const LAG = 0.15;
+  // Passe 1 : creux → lobe droit → pointe ; boucle fumigène coupé ; passe 2 : pointe → lobe gauche → creux.
+  const STROKES = [[HEART.from, 25], [27, HEART.to - LAG]];
+  const VANISH = [HEART.to - LAG, 34];
   const TOTAL = 37;
   const CAM_HEART = HEART.x - W / 2;
 
@@ -21,7 +25,8 @@
 
   // Moteur : [t, fréquence (Hz), volume] — lu par moteur.js.
   const ENGINE = [[0, 48, 0], [0.6, 48, 0.25], [3, 52, 0.3], [7, 92, 0.85], [14, 100, 0.8], [18, 96, 0.7],
-    [20.5, 118, 0.9], [22, 108, 0.85], [26, 88, 0.7], [28, 122, 0.9], [30, 104, 0.8], [34, 70, 0]];
+    [20.5, 118, 0.9], [22, 108, 0.85], [24.5, 92, 0.75], [25.5, 82, 0.7], [26.4, 128, 0.95], [27.2, 104, 0.8],
+    [29, 112, 0.85], [30, 104, 0.8], [34, 70, 0]];
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, u) => a + (b - a) * u;
@@ -37,15 +42,17 @@
   }
 
   // ---------- trajectoire ----------
-  function tangent(i) {
-    if (i === 0) return [2 * ROLL_DIST / (ROLL[1] - ROLL[0]), 0]; // vitesse en fin de roulage
-    const a = AIR[i - 1], b = AIR[Math.min(AIR.length - 1, i + 1)];
-    return [(b[1] - a[1]) / (b[0] - a[0]), (b[2] - a[2]) / (b[0] - a[0])];
-  }
-  function air(t) {
+  // Interpolation de Hermite entre repères [t, x, y] ; tangentes imposées aux extrémités si données.
+  function hermite(keys, t, first, last) {
+    const tangent = (j) => {
+      if (j === 0 && first) return first;
+      if (j === keys.length - 1 && last) return last;
+      const a = keys[Math.max(0, j - 1)], b = keys[Math.min(keys.length - 1, j + 1)];
+      return [(b[1] - a[1]) / (b[0] - a[0]), (b[2] - a[2]) / (b[0] - a[0])];
+    };
     let i = 0;
-    while (i < AIR.length - 2 && t > AIR[i + 1][0]) i++;
-    const [t0, x0, y0] = AIR[i], [t1, x1, y1] = AIR[i + 1], d = t1 - t0, u = clamp((t - t0) / d, 0, 1);
+    while (i < keys.length - 2 && t > keys[i + 1][0]) i++;
+    const [t0, x0, y0] = keys[i], [t1, x1, y1] = keys[i + 1], d = t1 - t0, u = clamp((t - t0) / d, 0, 1);
     const m0 = tangent(i), m1 = tangent(i + 1);
     const h00 = 2 * u ** 3 - 3 * u ** 2 + 1, h10 = u ** 3 - 2 * u ** 2 + u, h01 = -2 * u ** 3 + 3 * u ** 2, h11 = u ** 3 - u ** 2;
     return [h00 * x0 + h10 * d * m0[0] + h01 * x1 + h11 * d * m1[0], h00 * y0 + h10 * d * m0[1] + h01 * y1 + h11 * d * m1[1]];
@@ -70,11 +77,26 @@
     return [HEART.x + HEART.k * x, HEART.y + HEART.k * y];
   }
 
+  const air = (t) => hermite(AIR, t, [2 * ROLL_DIST / (ROLL[1] - ROLL[0]), 0]); // vitesse en fin de roulage
+
+  // Boucle sous la pointe, fumigène coupé : arrive en descendant vers la gauche, repart en montant vers la gauche.
+  const TIP = heartPoint(0.5);
+  const unit = ([x, y]) => { const n = Math.hypot(x, y); return [x / n, y / n]; };
+  const SPEED = HLEN[HN] * HEART.k / 2 / (STROKES[0][1] - STROKES[0][0]);
+  const IN = unit([TIP[0] - heartPoint(0.49)[0], TIP[1] - heartPoint(0.49)[1]]);
+  const OUT = unit([heartPoint(0.51)[0] - TIP[0], heartPoint(0.51)[1] - TIP[1]]);
+  const [L0, L1] = [STROKES[0][1], STROKES[1][0]], LD = (L1 - L0) / 4;
+  const LOOP = [[L0, ...TIP], [L0 + LD, TIP[0] - 20, TIP[1] + 24], [L0 + 2 * LD, TIP[0], TIP[1] + 46],
+    [L0 + 3 * LD, TIP[0] + 20, TIP[1] + 24], [L1, ...TIP]];
+  const loop = (t) => hermite(LOOP, t, [IN[0] * SPEED, IN[1] * SPEED], [OUT[0] * SPEED, OUT[1] * SPEED]);
+
   function pos(t) {
     if (t < ROLL[0]) return [START_X, PLANE_Y];
     if (t < ROLL[1]) { const u = prog(t, ROLL); return [START_X + ROLL_DIST * u * u, PLANE_Y]; }
     if (t < HEART.from) return air(t);
-    if (t < HEART.to) return heartPoint(prog(t, [HEART.from, HEART.to]));
+    if (t < STROKES[0][1]) return heartPoint(0.5 * prog(t, STROKES[0]));
+    if (t < STROKES[1][0]) return loop(t);
+    if (t < STROKES[1][1]) return heartPoint(0.5 + 0.5 * prog(t, STROKES[1]));
     const u = prog(t, VANISH); // s'éloigne vers le haut, au loin
     return [HEART.x + 110 * u, HEART.y + 20 * u - 55 * u * u];
   }
@@ -213,17 +235,36 @@
     });
   }
 
-  function drawHeart(ctx, t, cam) {
-    if (t < HEART.from) return;
-    const len = HLEN[HN] * HEART.k, step = 1.6;
-    const n = Math.floor(prog(t, [HEART.from, HEART.to]) * len / step);
-    for (let i = 0; i <= n; i++) {
-      const f = i * step / len, age = t - lerp(HEART.from, HEART.to, f);
-      const [x, y] = heartPoint(f);
-      const r = Math.min(1.2 + age * 0.45, 3.4) + 0.4 * Math.sin(i * 2.3);
-      const a = 0.85 - Math.min(age, 12) * 0.025;
-      disc(ctx, x - cam, y, r, `rgba(255, ${95 + (i * 29) % 40}, ${125 + (i * 17) % 30}, ${a.toFixed(3)})`);
+  // Bouffées de fumigène visibles à l'instant t : émises toutes les DT s pendant les passes,
+  // denses à la sortie, puis elles gonflent, se diluent et dérivent avec le vent.
+  const DT = 0.02, WIND = [0.8, -0.25];
+  function puffs(t) {
+    const out = [];
+    STROKES.forEach(([a, b], s) => {
+      for (let te = a, i = 0; te <= b + 1e-9 && te + LAG <= t; te += DT, i++) {
+        const age = t - te - LAG, [x, y] = pos(te), k = s * 1000 + i;
+        const swirl = Math.min(age, 3) * 0.5;
+        out.push({
+          x: x + WIND[0] * age + Math.sin(age * 1.3 + k * 0.7) * swirl,
+          y: y + WIND[1] * age + Math.cos(age * 1.1 + k * 1.3) * swirl,
+          r: (1 + 3 * (1 - Math.exp(-age / 1.2)) + 0.08 * age) * (te - a < 0.15 ? 1.4 : 1) + 0.4 * Math.sin(k * 2.3),
+          a: Math.max(0.35, 0.95 - 0.05 * age),
+          fresh: Math.exp(-age / 0.8), // 1 à la sortie du fumigène, tend vers 0
+          from: [x, y], // point d'émission
+        });
+      }
+    });
+    return out;
+  }
+
+  function drawSmoke(ctx, t, cam) {
+    const ps = puffs(t);
+    for (const p of ps) disc(ctx, p.x - cam + 0.8, p.y + 1, p.r, `rgba(170, 45, 80, ${(p.a * 0.45).toFixed(3)})`);
+    for (const p of ps) {
+      const g = Math.round(lerp(120, 70, p.fresh)), b = Math.round(lerp(150, 100, p.fresh));
+      disc(ctx, p.x - cam, p.y, p.r, `rgba(255, ${g}, ${b}, ${p.a.toFixed(3)})`);
     }
+    for (const p of ps) disc(ctx, p.x - cam - p.r * 0.3, p.y - p.r * 0.3, p.r * 0.45, `rgba(255, 210, 220, ${(p.a * 0.35).toFixed(3)})`);
   }
 
   function drawPlane(ctx, p, t, cam) {
@@ -272,7 +313,7 @@
       drawMountain(ctx, cam);
       drawGround(ctx, cam, t);
       drawAerodrome(ctx, cam, t);
-      drawHeart(ctx, t, cam);
+      drawSmoke(ctx, t, cam);
       drawPlane(ctx, p, t, cam);
       drawCloudBank(ctx, cam, true);
       drawSparkle(ctx, t, cam);
@@ -281,7 +322,7 @@
   }
 
   const api = {
-    create, plane, heartPoint, mountainY, W, H, GY, PLANE_Y, START_X, ROLL, MOUNTAIN, CLOUDS, HEART, VANISH,
+    create, plane, heartPoint, puffs, mountainY, STROKES, LAG, W, H, GY, PLANE_Y, START_X, ROLL, MOUNTAIN, CLOUDS, HEART, VANISH,
     TOTAL, ENGINE, HEART_DONE: HEART.to,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

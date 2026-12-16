@@ -33,11 +33,30 @@ test('redescend après les nuages', () => {
   assert.ok(A.plane(20.5).y > A.plane(17).y + 40);
 });
 
-test('le cœur se referme à 30 s', () => {
-  const a = A.plane(A.HEART.from), b = A.plane(A.HEART_DONE);
+test('deux passes : creux → pointe, boucle, pointe → creux', () => {
+  const [[a0, a1], [b0, b1]] = A.STROKES;
+  const tip = A.heartPoint(0.5);
+  const at = (t, [x, y]) => near(A.plane(t).x, x) && near(A.plane(t).y, y);
+  assert.ok(at(a0, [A.HEART.x, A.HEART.y]));
+  assert.ok(at(a1, tip) && at(b0, tip));
+  assert.ok(at(b1, [A.HEART.x, A.HEART.y]));
+  for (let t = a1; t <= b0; t += 0.05) assert.ok(A.plane(t).y < A.GY - 10, `t=${t.toFixed(2)} : trop près du sol`);
+});
+
+test('fumigène coupé pendant la boucle', () => {
+  const n = A.puffs(26.5).length;
+  assert.ok(n > 0);
+  assert.strictEqual(A.puffs(A.STROKES[1][0] + A.LAG - 0.001).length, n);
+});
+
+test('le cœur de fumée se referme à 30 s', () => {
   assert.strictEqual(A.HEART_DONE, 30);
-  assert.ok(near(a.x, A.HEART.x) && near(a.y, A.HEART.y));
-  assert.ok(near(b.x, A.HEART.x) && near(b.y, A.HEART.y));
+  const closes = (ps) => {
+    const [x0, y0] = ps[0].from, [x1, y1] = ps[ps.length - 1].from;
+    return Math.hypot(x1 - x0, y1 - y0) < 1;
+  };
+  assert.ok(!closes(A.puffs(29.8)));
+  assert.ok(closes(A.puffs(30)));
 });
 
 test('mi-parcours du cœur : la pointe, en bas', () => {
