@@ -7,7 +7,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 `muse` est un programme artistique en JavaScript qui génère des œuvres pixellisées.
 À chaque date correspond une œuvre, accompagnée de son message poétique.
 
-## État
+## Commandes
 
-Le dépôt ne contient encore aucun code : pas de dépendances, de commandes de build, de lint ou de test.
-Compléter ce fichier (commandes, architecture) dès que la stack et le point d'entrée sont en place.
+- Ouvrir `index.html` (sans serveur). Test : `?now=2026-12-16T22:59:50` (horloge simulée), `?t=26` (image figée).
+- Tests : `node --test tests/*.test.js` (aucune dépendance).
+
+## Architecture
+
+- `src/main.js` : choisit l'œuvre (`src/schedule.js`), puis la scène selon `oeuvre.scene` (`animFor`).
+- Scène portrait (défaut) : `scene.js`, `timeline.js`, `pixelate.js`, `music.js`.
+- Scène `avion` : `avion.js` (dessin et trajectoire), `moteur.js` (son).
+- `oeuvres/AAAA-MM-JJ/oeuvre.js` : ajoute l'œuvre à `Muse.oeuvres` ; chargé par `index.html`.

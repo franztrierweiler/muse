@@ -26,9 +26,14 @@ test('liste vide : none', () => {
   assert.deepStrictEqual(pick([], new Date()), { status: 'none' });
 });
 
-test('deux œuvres, la seconde future : ready sur la première', () => {
-  const r = pick([o2, o1], new Date('2026-12-17T10:00:00'));
-  assert.deepStrictEqual(r, { status: 'ready', oeuvre: o1 });
+test('deux œuvres, la seconde future : ready sur la première, avec le délai jusqu\'à la seconde', () => {
+  const r = pick([o2, o1], new Date('2026-12-20T20:59:00'));
+  assert.deepStrictEqual(r, { status: 'ready', oeuvre: o1, next: o2, msToNext: 60000 });
+});
+
+test('deux œuvres révélées : la plus récente, sans suivante', () => {
+  const r = pick([o1, o2], new Date('2026-12-21T10:00:00'));
+  assert.deepStrictEqual(r, { status: 'ready', oeuvre: o2 });
 });
 
 const { nextTick } = require('../src/schedule.js');
