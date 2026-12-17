@@ -19,6 +19,12 @@
       create: async (canvas) => M.avion.create(canvas),
       sound: (audio) => M.moteur.play(audio, { engine: M.avion.ENGINE, chimeAt: M.avion.HEART_DONE, total: M.avion.TOTAL }),
     };
+    if (oeuvre.scene === 'feu') return {
+      total: M.feu.TOTAL,
+      poemAt: M.feu.HEART_DONE, // le poème naît avec le cœur de feu
+      create: async (canvas) => M.feu.create(canvas),
+      sound: () => ({ stop() {} }), // provisoire : son en tâche 3
+    };
     return {
       total: M.timeline.TOTAL,
       poemAt: M.scene.FIRST_PIXEL, // le poème naît avec le premier pixel
