@@ -23,7 +23,7 @@
       total: M.feu.TOTAL,
       poemAt: M.feu.HEART_DONE, // le poème naît avec le cœur de feu
       create: async (canvas) => M.feu.create(canvas),
-      sound: () => ({ stop() {} }), // provisoire : son en tâche 3
+      sound: (audio) => M.feuSon.play(audio, { events: M.feu.EVENTS, total: M.feu.TOTAL, heartDone: M.feu.HEART_DONE }),
     };
     return {
       total: M.timeline.TOTAL,
