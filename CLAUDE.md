@@ -17,4 +17,5 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `src/main.js` : choisit l'œuvre (`src/schedule.js`), puis la scène selon `oeuvre.scene` (`animFor`).
 - Scène portrait (défaut) : `scene.js`, `timeline.js`, `pixelate.js`, `music.js`.
 - Scène `avion` : `avion.js` (dessin et trajectoire), `moteur.js` (son).
+- Scène `feu` : `feu.js` (modèle du temps et dessin), `feu-son.js` (son).
 - `oeuvres/AAAA-MM-JJ/oeuvre.js` : ajoute l'œuvre à `Muse.oeuvres` ; chargé par `index.html`.
