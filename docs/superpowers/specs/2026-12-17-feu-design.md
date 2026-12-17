@@ -11,7 +11,7 @@ Cœur de ma ville,
 Visage du bonheur,
 C'est toi
 Que je veux embraser,
-embrasser avec passion.
+Embrasser avec passion pour l'éternité du monde.
 ```
 
 Il apparaît avec le cœur de feu.
