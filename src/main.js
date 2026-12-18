@@ -25,6 +25,14 @@
       create: async (canvas) => M.feu.create(canvas),
       sound: (audio) => M.feuSon.play(audio, { events: M.feu.EVENTS, total: M.feu.TOTAL, heartDone: M.feu.HEART_DONE }),
     };
+    if (oeuvre.scene === 'phare') return {
+      total: M.phare.TOTAL,
+      poemAt: M.phare.SUN_UP, // le poème naît avec le soleil
+      create: async (canvas) => M.phare.create(canvas),
+      sound: (audio) => M.phareSon.play(audio, {
+        events: M.phare.EVENTS, total: M.phare.TOTAL, heartDone: M.phare.HEART_DONE, sunUp: M.phare.SUN_UP, flares: M.phare.flareTimes(),
+      }),
+    };
     return {
       total: M.timeline.TOTAL,
       poemAt: M.scene.FIRST_PIXEL, // le poème naît avec le premier pixel
