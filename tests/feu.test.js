@@ -8,7 +8,7 @@ test('œuf au nid au départ', () => {
   assert.strictEqual(h.x, F.NEST_X);
 });
 
-test('reptile à la sortie, homme debout à 15 s', () => {
+test('bébé à la sortie, homme debout à 15 s', () => {
   assert.strictEqual(F.hero(5).morph, 0);
   assert.strictEqual(F.hero(15).morph, 1);
   for (let t = 5; t < 15; t += 0.1) assert.ok(F.hero(t + 0.1).morph >= F.hero(t).morph);

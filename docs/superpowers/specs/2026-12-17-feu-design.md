@@ -18,9 +18,9 @@ Il apparaît avec le cœur de feu.
 
 ## Déroulé (~45 s, `src/feu.js`)
 
-1. **Éclosion (0–5 s)** — terrain plat de nuit, nid ; l'œuf tremble, se fend, un petit reptile sort.
+1. **Éclosion (0–5 s)** — terrain plat de nuit, nid ; l'œuf tremble, se fend, un bébé sort.
 2. **Course et transformation (5–15 s)** — il court vers la droite ; à chaque foulée la silhouette se redresse :
-   reptile à quatre pattes → hominidé voûté → homme debout.
+   bébé à quatre pattes qui grandit → enfant voûté → homme debout.
 3. **Équipement (15–20 s)** — il ramasse des brindilles, puis un arc et un carquois posés au sol.
 4. **Silex (20–24 s)** — arrêt ; il frappe un silex : étincelles, les brindilles s'allument.
 5. **Reprise (24–27 s)** — il repart en portant le feu.

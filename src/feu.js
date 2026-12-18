@@ -1,4 +1,4 @@
-// Troisième œuvre : un œuf éclot au nid ; le reptile devient homme en courant, ramasse des brindilles,
+// Troisième œuvre : un œuf éclot au nid ; le bébé grandit et devient homme en courant, ramasse des brindilles,
 // un arc et des flèches, fait du feu au silex, enflamme une flèche et la tire vers une étoile :
 // le ciel s'embrase et un cœur de feu se forme (achevé à 41 s).
 // Modèle pur du temps (s) ; monde en pixels, sol à GY ; la caméra suit le héros puis se fige.
@@ -39,8 +39,8 @@
   function heroX(t) {
     if (t <= PHASES.morph[0]) return NEST_X;
     if (t <= PHASES.morph[1]) {
-      const u = prog(t, PHASES.morph); // vitesse croissante : le reptile détale, l'homme court
-      return NEST_X + MORPH_DIST * (0.6 * u + 0.4 * u * u);
+      const u = prog(t, PHASES.morph); // vitesse croissante : le bébé rampe, l'homme court
+      return NEST_X + MORPH_DIST * (0.3 * u + 0.7 * u * u);
     }
     if (t >= WALK[WALK.length - 1][0]) return NOCK_X;
     let i = 0;
@@ -245,24 +245,24 @@
     }
   }
 
-  const SKIN0 = [74, 128, 60], SKIN1 = [196, 140, 96];
+  const SKIN0 = [240, 188, 162], SKIN1 = [196, 140, 96];
   function stepsCadence(t) {
     for (const [a, b, c] of EVENTS.steps) if (t >= a && t < b) return c;
     return 0;
   }
 
-  // Héros : squelette interpolé du reptile (m = 0) à l'homme (m = 1), tourné vers la droite.
+  // Héros : squelette interpolé du bébé à quatre pattes (m = 0) à l'homme (m = 1) ; il grandit, tourné vers la droite.
   function drawHero(ctx, h, t, cam) {
     if (h.pose === 'egg') return;
     const m = h.morph, sx = h.x - cam;
     const hatch = h.pose === 'hatch';
-    const scale = hatch ? lerp(0.5, 0.8, prog(t, [EVENTS.crack[0], PHASES.morph[0]])) : lerp(0.8, 1, m);
+    const scale = hatch ? lerp(0.45, 0.55, prog(t, [EVENTS.crack[0], PHASES.morph[0]])) : lerp(0.55, 1, m);
     const rise = hatch ? lerp(-3, 4, prog(t, [EVENTS.crack[0], EVENTS.crack[2]])) : 0;
     const cad = stepsCadence(t), ph = t * cad * Math.PI;
     const running = h.pose === 'run';
     ctx.save();
     ctx.translate(sx, GY - rise); ctx.scale(scale, scale);
-    const skin = mix(SKIN0, SKIN1, m), dark = mix([48, 90, 40], [150, 100, 66], m);
+    const skin = mix(SKIN0, SKIN1, m);
     let tilt = lerp(0.08, Math.PI / 2 - (running ? 0.15 : 0.02), m); // inclinaison du buste
     if (h.pose === 'pick') tilt = 0.45;
     if (h.pose === 'strike') tilt = 1.1;
@@ -271,9 +271,6 @@
     const sh = [hip[0] + torso * Math.cos(tilt), hip[1] - torso * Math.sin(tilt)];
     const stride = running ? lerp(3, 5, m) : 0;
 
-    // queue
-    const tail = lerp(11, 0, ease(prog(m, [0, 0.7])));
-    if (tail > 0.5) line(ctx, hip[0], hip[1], hip[0] - tail, hip[1] + 2 + Math.sin(t * 12) * (running ? 1.5 : 0.5), dark, 2);
     // carquois et arc dans le dos
     if (h.bow && h.pose !== 'aim') {
       line(ctx, sh[0] - 4, sh[1] - 2, hip[0] - 3, hip[1] - 1, '#6a3f1e', 2);
@@ -293,7 +290,7 @@
     // buste
     line(ctx, hip[0], hip[1], sh[0], sh[1], skin, lerp(4, 3, m));
     if (m > 0.6) rect(ctx, hip[0] - 2, hip[1] - 1, 5, 3, '#6b4a2a'); // pagne
-    // bras : pattes avant au sol pour le reptile, bras libres pour l'homme
+    // bras : mains au sol pour le bébé, bras libres pour l'homme
     const free = ease(prog(m, [0.3, 0.75]));
     const arm = lerp(6, 8, m);
     const ground = [sh[0] + Math.sin(ph + Math.PI / 2) * stride, 0];
@@ -314,10 +311,10 @@
       hands = [bowHand, drawHand];
     }
     for (const hd of hands) line(ctx, sh[0], sh[1], hd[0], hd[1], skin, 2);
-    // tête : museau du reptile, tête ronde de l'homme
-    const head = [sh[0] + lerp(4, 1, m), sh[1] - lerp(1, 4, m)];
-    disc(ctx, head[0], head[1], lerp(2.2, 2.6, m), skin);
-    if (m < 0.8) rect(ctx, head[0], head[1] - 1, lerp(4, 1, m), 2, skin);
+    // tête : grosse et ronde chez le bébé, proportionnée chez l'homme
+    const head = [sh[0] + lerp(3, 1, m), sh[1] - lerp(2, 4, m)];
+    disc(ctx, head[0], head[1], lerp(3.6, 2.6, m), skin);
+    if (m < 0.55) rect(ctx, head[0] - 1, head[1] - lerp(4, 3, m), 2, 1, '#6b4a2a'); // mèche du bébé
     rect(ctx, head[0] + 1, head[1] - 1, 1, 1, '#111');
     if (m > 0.55) { disc(ctx, head[0] - 1, head[1] - 1.5, 2.4, '#2b1a10'); rect(ctx, head[0] - 3, head[1] - 1, 2, 4, '#2b1a10'); }
     // feu porté
