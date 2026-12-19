@@ -28,12 +28,12 @@
   // rayon d'attache fermé → ouvert, fenêtre d'ouverture (fraction de bloom), couleurs.
   const LAYERS = [
     { kind: 'sepal', n: 8, phase: 0.2, L: 36, w: 12, a: [0.8, 1.95], ring: [4, 9], at: [0, 0.35], bend: 0.35 },
-    { kind: 'petal', n: 7, phase: Math.PI / 7, L: 102, w: 54, a: [-0.24, 0.43], ring: [6, 8], at: [0, 0.6], bend: 0.17 },
-    { kind: 'petal', n: 7, phase: 0, L: 96, w: 48, a: [-0.22, 0.37], ring: [5, 7], at: [0.1, 0.7], bend: 0.20 },
-    { kind: 'petal', n: 6, phase: 0.5, L: 87, w: 40, a: [-0.18, 0.29], ring: [4, 5], at: [0.22, 0.8], bend: 0.17 },
-    { kind: 'petal', n: 5, phase: 0.2, L: 74, w: 32, a: [-0.08, 0.21], ring: [2, 4], at: [0.38, 0.92], bend: 0.15 },
-    { kind: 'petal', n: 4, phase: 0.9, L: 65, w: 24, a: [-0.02, 0.13], ring: [1, 3], at: [0.5, 1], bend: 0.10 },
-    { kind: 'petal', n: 3, phase: 1.6, L: 59, w: 17, a: [0, 0.06], ring: [0, 2], at: [0.62, 1], bend: 0.05 },
+    { kind: 'petal', n: 7, phase: Math.PI / 7, L: 102, w: 54, a: [-0.24, 0.55], ring: [6, 8], at: [0, 0.6], bend: 0.17 },
+    { kind: 'petal', n: 7, phase: 0, L: 96, w: 48, a: [-0.22, 0.47], ring: [5, 7], at: [0.1, 0.7], bend: 0.20 },
+    { kind: 'petal', n: 6, phase: 0.5, L: 87, w: 40, a: [-0.18, 0.37], ring: [4, 5], at: [0.22, 0.8], bend: 0.17 },
+    { kind: 'petal', n: 5, phase: 0.2, L: 74, w: 32, a: [-0.08, 0.26], ring: [2, 4], at: [0.38, 0.92], bend: 0.15 },
+    { kind: 'petal', n: 4, phase: 0.9, L: 65, w: 24, a: [-0.02, 0.16], ring: [1, 3], at: [0.5, 1], bend: 0.10 },
+    { kind: 'petal', n: 3, phase: 1.6, L: 59, w: 17, a: [0, 0.07], ring: [0, 2], at: [0.62, 1], bend: 0.05 },
   ];
   const layerOpen = (o, l) => ease(prog(o, l.at));
 

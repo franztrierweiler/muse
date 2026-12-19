@@ -33,7 +33,7 @@ test('le cœur de la rose reste sous les vers et dans l\'image', () => {
 
 test('rose ouverte un peu plus large que haute, sous les vers et dans le cadre', () => {
   const b = R.bounds(1);
-  assert.ok(Math.abs(b.w / b.h - 1.15) < 0.06, `${b.w.toFixed(0)} × ${b.h.toFixed(0)}`); // un peu plus large que haute
+  assert.ok(Math.abs(b.w / b.h - 1.32) < 0.06, `${b.w.toFixed(0)} × ${b.h.toFixed(0)}`); // un peu plus large que haute
   assert.ok(b.y0 > 0.36 * R.H && b.y1 < R.H, `y ${b.y0.toFixed(0)} → ${b.y1.toFixed(0)}`);
   assert.ok(b.x0 > 0 && b.x1 < R.W);
 });
