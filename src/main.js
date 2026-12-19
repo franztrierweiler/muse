@@ -33,6 +33,12 @@
         events: M.phare.EVENTS, total: M.phare.TOTAL, heartDone: M.phare.HEART_DONE, sunUp: M.phare.SUN_UP, flares: M.phare.flareTimes(),
       }),
     };
+    if (oeuvre.scene === 'rose') return {
+      total: M.rose.TOTAL,
+      poemAt: 0, // chaque lettre apparaît d'elle-même en sortant du cœur de la rose
+      create: async (canvas) => M.rose.create(canvas, $('poem'), oeuvre.poem),
+      sound: (audio) => M.roseSon.play(audio, { total: M.rose.TOTAL, dropFalls: M.rose.DROPS.map((d) => d.fall) }),
+    };
     return {
       total: M.timeline.TOTAL,
       poemAt: M.scene.FIRST_PIXEL, // le poème naît avec le premier pixel
