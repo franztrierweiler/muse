@@ -20,4 +20,5 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Scène `feu` : `feu.js` (modèle du temps et dessin), `feu-son.js` (son).
 - Scène `phare` : `phare.js` (modèle du temps et dessin), `phare-son.js` (son).
 - Scène `rose` : `rose.js` (modèle du temps, dessin, lettres du poème animées), `rose-son.js` (piano).
+- Scène `lune` : `lune.js` (modèle du temps et dessin), `lune-son.js` (son).
 - `oeuvres/AAAA-MM-JJ/oeuvre.js` : ajoute l'œuvre à `Muse.oeuvres` ; chargé par `index.html`.

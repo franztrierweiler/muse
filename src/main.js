@@ -39,6 +39,12 @@
       create: async (canvas) => M.rose.create(canvas, $('poem'), oeuvre.poem),
       sound: (audio) => M.roseSon.play(audio, { total: M.rose.TOTAL, dropFalls: M.rose.DROPS.map((d) => d.fall) }),
     };
+    if (oeuvre.scene === 'lune') return {
+      total: M.lune.TOTAL,
+      poemAt: M.lune.POEM_AT, // le poème naît quand la lune est dégagée
+      create: async (canvas) => M.lune.create(canvas),
+      sound: (audio) => M.luneSon.play(audio, { total: M.lune.TOTAL, wind: M.lune.wind, clear: M.lune.EVENTS.clear, poemAt: M.lune.POEM_AT }),
+    };
     return {
       total: M.timeline.TOTAL,
       poemAt: M.scene.FIRST_PIXEL, // le poème naît avec le premier pixel
