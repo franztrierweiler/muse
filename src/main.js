@@ -45,6 +45,12 @@
       create: async (canvas) => M.lune.create(canvas),
       sound: (audio) => M.luneSon.play(audio, { total: M.lune.TOTAL, wind: M.lune.wind, clear: M.lune.EVENTS.clear, poemAt: M.lune.POEM_AT }),
     };
+    if (oeuvre.scene === 'train') return {
+      total: M.train.TOTAL,
+      poemAt: M.train.POEM_AT, // le poème naît quand le train passe le viaduc
+      create: async (canvas) => M.train.create(canvas),
+      sound: (audio) => M.trainSon.play(audio, { total: M.train.TOTAL, presence: M.train.presence, whistles: M.train.EVENTS.whistles, poemAt: M.train.POEM_AT }),
+    };
     return {
       total: M.timeline.TOTAL,
       poemAt: M.scene.FIRST_PIXEL, // le poème naît avec le premier pixel
