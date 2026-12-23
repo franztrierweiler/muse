@@ -51,6 +51,12 @@
       create: async (canvas) => M.train.create(canvas),
       sound: (audio) => M.trainSon.play(audio, { total: M.train.TOTAL, presence: M.train.presence, whistles: M.train.EVENTS.whistles, poemAt: M.train.POEM_AT }),
     };
+    if (oeuvre.scene === 'neige') return {
+      total: M.neige.TOTAL,
+      poemAt: M.neige.POEM_AT, // le poème naît quand les deux pistes se rejoignent
+      create: async (canvas) => M.neige.create(canvas, $('poem')),
+      sound: (audio) => M.neigeSon.play(audio, { total: M.neige.TOTAL, steps: M.neige.STEPS, width: M.neige.W, poemAt: M.neige.POEM_AT }),
+    };
     return {
       total: M.timeline.TOTAL,
       poemAt: M.scene.FIRST_PIXEL, // le poème naît avec le premier pixel

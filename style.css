@@ -20,6 +20,7 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
 }
 .poem.visible { opacity: 1; }
 .poem p { margin: 0; }
+.poem.neige { width: 46%; } /* un vers par ligne, au-dessus de la lanterne */
 .poem.rose { /* scène rose : vers centrés en haut, chaque lettre animée depuis le cœur de la fleur */
   left: 3%; top: 3%; width: 94%; text-align: center; font-size: 2.6cqw; line-height: 1.4;
   color: #fbe4e8; text-shadow: 0 0 0.5em #b02848, 0 0 0.15em #000; transition: none;
