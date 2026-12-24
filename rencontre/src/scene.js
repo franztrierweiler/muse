@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 
 // Repères de temps, en secondes
-const T = { salon: 0, bottes: 7.5, cuir: 9.9, silhouette: 13, portrait: 18, levres: 24, toc: 27.4, porte: 30.4, ouvre: [31, 34.2], entre: [32.4, 36], lui: 36.6, regard: 41.6, yeux: 48, approche: 53.6, etreinte: 59.2, baiser: 65.6, poeme: 65.8, cote: 88.4, efface: 96, fin: 104 };
+const T = { salon: 0, bottes: 7.5, cuir: 9.9, silhouette: 13, portrait: 18, levres: 24, toc: 27.4, porte: 30.4, ouvre: [31, 34.2], entre: [32.4, 36], lui: 36.6, regard: 41.6, yeux: 48, approche: 53.6, etreinte: 59.2, baiser: 60.4, cote: 61.2, poeme: 61.4, efface: 87, fin: 95 };
 
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const mix = (a, b, k) => a + (b - a) * k;
@@ -750,15 +750,15 @@ const etreinte = place(new THREE.Group(), scene, 0, -220, 0), elleE = place(new 
     // Ombres : sous la mâchoire, cou, pommette, tempe, aile du nez, menton
     trace([...ombre(L([[560, 590], [512, 566], [474, 526], [458, 486]], 40), L([[534, 640], [506, 632], [476, 590], [464, 530]], 40), 34, 0.04), ...ombre(L([[458, 548], [482, 616], [516, 696]], 40), L([[472, 546], [498, 610], [530, 688]], 40), 18)], '#4a4a4a', 0.0045);
     trace([L([[452, 530], [486, 612], [526, 704]], 30), L([[540, 700], [528, 716], [534, 734]], 12)], '#707070', 0.005);
-    trace(ombre(L([[668, 340], [680, 366], [692, 390]], 20), L([[656, 344], [664, 372], [676, 392]], 20), 10), '#474747', 0.0045); trace(ombre(L([[660, 526], [663, 540], [664, 552]], 12), L([[646, 522], [647, 536], [650, 548]], 12), 7), '#555', 0.0045);
+    trace(ombre(L([[668, 340], [680, 366], [692, 390]], 20), L([[656, 344], [664, 372], [676, 392]], 20), 10), '#474747', 0.0045);
     // Nez : aile, narine
-    trace([L([[658, 390], [648, 400], [649, 415], [660, 424], [671, 420]], 24), L([[660, 384], [668, 380], [676, 384]], 10)], '#c4c4c4', 0.006); aplat([[668, 416], [676, 410], [687, 412], [684, 418], [674, 421], [668, 416]], '#5e5e5e', 0.006, 24);
+    trace([L([[658, 390], [648, 400], [649, 415], [660, 424], [671, 420]], 24), L([[660, 384], [668, 380], [676, 384]], 10)], '#c4c4c4', 0.006);
     trace([L([[670, 436], [667, 444], [669, 452]], 10)], '#6a6a6a', 0.006);
     // Lèvres pleines : modelé en stries, ligne sombre, commissure, reflet
     const sup = [[672, 450], [679, 461], [687, 469], [687, 475], [676, 480], [654, 477], [634, 474], [650, 463], [663, 451], [672, 450]], inf = [[634, 476], [654, 481], [676, 484], [685, 490], [683, 503], [670, 512], [654, 506], [642, 492], [634, 476]];
     aplat(sup, '#565656', 0.006, 50); aplat(inf, '#6a6a6a', 0.006, 50);
-    trace(ombre(L([[642, 471], [656, 460], [672, 453], [684, 467]], 40), L([[644, 475], [658, 477], [672, 479], [684, 475]], 40), 20, 0.12), '#a4a4a4', 0.007); trace(ombre(L([[644, 482], [660, 485], [674, 487], [683, 492]], 40), L([[646, 495], [658, 507], [670, 510], [681, 503]], 40), 20, -0.12), '#bdbdbd', 0.007);
-    aplat([[656, 491], [668, 491], [679, 495], [677, 501], [666, 500], [656, 491]], '#f4f4f4', 0.0074, 24); trace([L(sup, 50), L(inf, 50)], '#cfcfcf', 0.0072); trace([L([[688, 477], [672, 482], [652, 479], [634, 475], [627, 470]], 24)], '#000', 0.0076); trace([L([[630, 466], [625, 473], [628, 482]], 10)], '#8a8a8a', 0.0072);
+    trace(ombre(L([[642, 471], [656, 460], [672, 453], [684, 467]], 40), L([[644, 475], [658, 477], [672, 479], [684, 475]], 40), 58, 0.12), '#8e8e8e', 0.007); trace(ombre(L([[644, 482], [660, 485], [674, 487], [683, 492]], 40), L([[646, 495], [658, 507], [670, 510], [681, 503]], 40), 58, -0.12), '#9c9c9c', 0.007);
+    trace([...ombre(L([[654, 489], [666, 489], [680, 494]], 40), L([[656, 495], [667, 500], [678, 501]], 40), 34, -0.12), ...ombre(L([[660, 460], [671, 456], [681, 466]], 40), L([[661, 465], [672, 463], [681, 470]], 40), 22, 0.12)], '#ffffff', 0.0074); trace([L(sup, 50), L(inf, 50)], '#cfcfcf', 0.0072); trace([L([[688, 477], [672, 482], [652, 479], [634, 475], [627, 470]], 24)], '#000', 0.0076); trace([L([[630, 466], [625, 473], [628, 482]], 10)], '#8a8a8a', 0.0072);
     // Œil clos, sourcil dessiné poil à poil
     paupiere(at, elle, [[570, 332], [590, 343], [614, 348], [640, 341]], [[566, 322], [592, 311], [620, 311], [644, 326]], 15, 0.085); trace([L([[562, 316], [592, 300], [624, 300], [646, 314]], 24)], '#6a6a6a', 0.0062);
     sourcil(at, [[534, 292], [564, 277], [604, 272], [652, 288]], [[552, 285], [584, 265], [622, 262], [656, 276]], 54, '#c4c4c4');
@@ -787,11 +787,11 @@ const etreinte = place(new THREE.Group(), scene, 0, -220, 0), elleE = place(new 
     trace([L([[400, 440], [420, 570], [476, 720]], 30), L([[514, 668], [500, 684], [510, 704]], 12)], '#777', 0.005);
     trace(ombre(L([[462, 402], [506, 420], [550, 452], [580, 498]], 40), L([[468, 452], [500, 484], [536, 514], [570, 530]], 40), 30, 0.06), '#525252', 0.0046); trace([L([[458, 396], [506, 416], [552, 448], [584, 500]], 30)], '#777', 0.005);
     trace(ombre(L([[604, 214], [622, 230], [634, 250]], 20), L([[572, 214], [584, 236], [602, 252]], 20), 12), '#3c3c3c', 0.0045); trace([L([[614, 196], [630, 204], [640, 214]], 10), L([[606, 184], [622, 188], [634, 198]], 10)], '#4a4a4a', 0.005);
-    trace([L([[640, 402], [622, 424], [614, 452]], 16), L([[636, 474], [628, 486], [632, 498]], 10)], '#7a7a7a', 0.005); trace(ombre(L([[658, 516], [661, 530], [663, 542]], 12), L([[642, 514], [644, 528], [648, 542]], 12), 7), '#555', 0.0045);
+    trace([L([[640, 402], [622, 424], [614, 452]], 16), L([[636, 474], [628, 486], [632, 498]], 10)], '#7a7a7a', 0.005);
     // Nez, narine, lèvres
-    trace([L([[652, 382], [638, 394], [640, 412], [654, 422], [666, 418]], 24), L([[654, 376], [664, 372], [672, 378]], 10)], '#cfcfcf', 0.006); aplat([[660, 414], [668, 407], [680, 409], [677, 416], [667, 419], [660, 414]], '#5e5e5e', 0.006, 24);
+    trace([L([[652, 382], [638, 394], [640, 412], [654, 422], [666, 418]], 24), L([[654, 376], [664, 372], [672, 378]], 10)], '#cfcfcf', 0.006);
     const sup = [[666, 456], [676, 465], [681, 473], [668, 479], [648, 476], [630, 472], [648, 463], [666, 456]], inf = [[630, 474], [650, 480], [670, 483], [680, 491], [675, 504], [662, 510], [646, 498], [630, 474]];
-    aplat(sup, '#343434', 0.006, 40); aplat(inf, '#404040', 0.006, 40); trace([...ombre(L([[642, 469], [658, 462], [677, 469]], 30), L([[644, 474], [658, 477], [676, 475]], 30), 12, 0.1), ...ombre(L([[644, 481], [660, 484], [677, 490]], 30), L([[648, 494], [660, 506], [674, 502]], 30), 13, -0.1)], '#858585', 0.007); trace([L([[681, 477], [664, 481], [646, 477], [628, 471]], 20)], '#e0e0e0', 0.0074);
+    aplat(sup, '#343434', 0.006, 40); aplat(inf, '#404040', 0.006, 40); trace([...ombre(L([[642, 469], [658, 462], [677, 469]], 30), L([[644, 474], [658, 477], [676, 475]], 30), 40, 0.1), ...ombre(L([[644, 481], [660, 484], [677, 490]], 30), L([[648, 494], [660, 506], [674, 502]], 30), 42, -0.1)], '#7c7c7c', 0.007); trace([L([[681, 477], [664, 481], [646, 477], [628, 471]], 20)], '#e0e0e0', 0.0074);
     paupiere(at, lui2, [[584, 300], [600, 310], [620, 314], [640, 308]], [[582, 292], [602, 282], [624, 283], [642, 295]], 9, 0.045);
     trace([L([[576, 318], [560, 322], [548, 318]], 10), L([[578, 306], [562, 304], [550, 296]], 10), L([[592, 326], [612, 334], [632, 330]], 14)], '#5c5c5c', 0.005);
     sourcil(at, [[562, 250], [596, 238], [628, 238], [656, 254]], [[574, 240], [606, 224], [638, 226], [660, 242]], 46, '#9c9c9c');
@@ -881,16 +881,15 @@ const PLANS = [
   [T.regard, [-0.22, -179.92, 3.3], [-0.22, -179.92, 0], [-0.42, -179.86, 2.4], [-0.42, -179.86, 0]],
   [T.yeux, [-0.6, -179.8, 1.9], [-0.6, -179.8, 0], [-0.64, -179.79, 1.3], [-0.64, -179.79, 0]],
   [T.approche, [0.3, 1.36, -0.95], [0, 1.35, 4], [0.22, 1.7, -0.9], [0, 1.74, 1.2]],
-  [T.etreinte, [0.05, -220.9, 6.2], [0.05, -220.9, 0], [0.02, -220.02, 1.9], [0.02, -220.02, 0]],
-  [T.poeme + 0.4, [0.02, -220.02, 1.9], [0.02, -220.02, 0], [1.95, -220.75, 6.6], [1.95, -220.75, 0]],
+  [T.etreinte, [0.005, -220.012, 0.66], [0.005, -220.012, 0], [0.0, -220.012, 0.56], [0.0, -220.012, 0]],
   [T.cote, [1.92, -220.42, 6.9], [1.92, -220.42, 0], [1.86, -220.36, 6.4], [1.86, -220.36, 0]]
 ];
 const toile = document.getElementById('voile'), vers = [...document.querySelectorAll('#poeme p')], VERS = [1.4, 4.4, 7.4, 10.4, 13, 16.4, 19.4].map(d => T.poeme + d);
 let champ = 40;
 const clin = (t, l) => l.some(a => t > a && t < a + 0.16);
 function dessine(t) {
-  const n = Math.max(0, PLANS.findLastIndex(p => t >= p[0])), [d, p0, v0, p1, v1] = PLANS[n], k = doux(borne(t, [d, n === PLANS.length - 2 ? T.poeme + 7 : PLANS[n + 1]?.[0] ?? T.fin]));
-  camera.fov = champ; camera.position.set(...p0).lerp(v3(...p1), k); camera.lookAt(v3(...v0).lerp(v3(...v1), k)); if (camera.aspect < 1 && d > T.poeme) { camera.position.x *= 0.02; camera.position.y -= 1.5 * (d < T.cote ? k : 1); } camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  const n = Math.max(0, PLANS.findLastIndex(p => t >= p[0])), [d, p0, v0, p1, v1] = PLANS[n], k = doux(borne(t, [d, PLANS[n + 1]?.[0] ?? T.fin]));
+  camera.fov = champ; camera.position.set(...p0).lerp(v3(...p1), k); camera.lookAt(v3(...v0).lerp(v3(...v1), k)); if (camera.aspect < 1 && d >= T.cote) { camera.position.x *= 0.02; camera.position.y -= 1.5; } camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   feu.pose(t);
   // La porte s'ouvre : la lumière du couloir gagne le salon
   const ouvre = doux(borne(t, T.ouvre)), jour = 1.05 * (1 - Math.cos(Math.min(Math.PI / 2, 1.75 * ouvre))) + 0.03 * Math.min(1, ouvre * 12);
@@ -910,13 +909,13 @@ function dessine(t) {
   const duo = t >= T.cote, serre = doux(borne(t, [T.cote + 0.6, T.cote + 4]));
   fonduBas.visible = duo;
   if (duo) {
-    const vie = 0.006 * Math.sin(t * 1.5), c = t > T.cote + 4.6 || clin(t, [T.cote + 1.7]), h = clin(t, [T.cote + 2.6, T.cote + 6]);
+    const vie = 0.006 * Math.sin(t * 1.5), c = t > T.efface - 3.5 || clin(t, [1.7, 5.9, 10.4, 15.2, 19].map(a => T.cote + a)), h = clin(t, [2.6, 7.5, 12.8, 17.1, 23.5, 28].map(a => T.cote + a));
     portrait.scale.x = 1; portrait.position.set(mix(-0.72, -0.6, serre), -220.3 + vie, 0.16); portrait.rotation.z = mix(-0.02, -0.13, serre);
     portraitH.position.set(mix(0.98, 0.9, serre), -219.98 - vie, 0); portraitH.rotation.z = mix(0, 0.07, serre);
     yeuxP.forEach(y => { y.ouvert.visible = !c; y.ferme.visible = c; }); yeuxH.forEach(y => { y.ouvert.visible = !h; y.ferme.visible = h; }); auraE.rotation.z = t * 0.015;
   } else { portrait.scale.x = -1; portrait.position.set(-0.6, -140, 0); portraitH.position.set(0, -160, 0); }
   // Passage du baiser au plan côte à côte : l'image s'assombrit un instant, le poème reste
-  renderer.domElement.style.opacity = 1 - Math.max(0, 1 - Math.abs(t - T.cote) / 0.8);
+  renderer.domElement.style.opacity = 1 - Math.max(0, 1 - Math.abs(t - T.cote) / 0.2);
   portraitH.visible = duo || (t >= T.lui && t < T.regard); auraH.visible = t >= T.lui && t < T.regard;
   if (auraH.visible) { const c = clin(t, [T.lui + 1.6, T.lui + 4]); yeuxH.forEach(y => { y.ouvert.visible = !c; y.ferme.visible = c; }); portraitH.rotation.z = -0.035 + 0.02 * Math.sin((t - T.lui) * 0.7); auraH.rotation.z = -t * 0.02; }
   // Son regard : battements de cils lents, paupières mi-closes
@@ -927,9 +926,9 @@ function dessine(t) {
     grosPlan.rotation.z = 0.05 + 0.02 * Math.sin((t - T.regard) * 0.6);
   }
   // L'étreinte : ils se rapprochent, les lèvres se touchent
-  etreinte.visible = t >= T.etreinte && t < T.cote; auraE.visible = t >= T.etreinte;
+  etreinte.visible = t >= T.etreinte && t < T.cote; auraE.visible = t >= T.cote;
   if (etreinte.visible) {
-    tempsC.value = t; const u = doux(borne(t, [T.etreinte, T.etreinte + 3])), v = doux(borne(t, [T.etreinte + 3.4, T.baiser])), ecart = 0.42 * (1 - u) + 0.085 * (1 - v) - 0.02 * v, vie = 0.006 * Math.sin(t * 1.5);
+    tempsC.value = t; const v = doux(borne(t, [T.etreinte, T.baiser])), ecart = 0.075 * (1 - v) - 0.02 * v, vie = 0.006 * Math.sin(t * 1.5);
     elleE.position.x = -ecart; luiE.position.x = ecart; elleE.position.y = vie; luiE.position.y = -vie; elleE.rotation.z = 0.02 * v; luiE.rotation.z = 0.02 * v;
     auraE.rotation.z = t * 0.015;
   }
