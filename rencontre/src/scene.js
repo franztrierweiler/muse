@@ -356,13 +356,13 @@ const mollet = [[0.72, 0.004, 0.032, 0.0275], [0.6, 0.009, 0.0415, 0.036], [0.46
   // Chaîne fine et pendentif
   lignes([suite(24, i => b.sur(0.75 - 0.13 * Math.sin(i / 23 * Math.PI), -1.3 + i / 23 * 2.6, 1.04))], buste3, '#ccc');
   rond(new THREE.SphereGeometry(0.006, 10, 8), buste3, '#fff', ...b.sur(0.62, 0, 1.06), '#ddd', 0.001);
-  // Bras : l'un étendu sur le dossier du canapé, l'autre posé sur le genou
-  for (const [s, c, p, d] of [[1, [0.4, 1.03, -0.16], [0.6, 1.155, -0.4], [0.9, -0.12, 0.05]], [-1, [-0.29, 0.83, 0.07], [-0.1, 0.745, 0.33], [0.55, -0.22, 0.8]]]) {
+  // Bras : le gauche replié, la main contre le cou ; le droit posé sur le genou
+  for (const [s, c, p, d] of [[1, [0.27, 0.83, 0.08], [0.125, 1.085, 0.13], [-0.5, 0.85, -0.3]], [-1, [-0.29, 0.83, 0.07], [-0.1, 0.745, 0.33], [0.55, -0.22, 0.8]]]) {
     const C = v3(...c), P = v3(...p), ep = v3(s * 0.168, 1.08, -0.04);
     const a = forme([[ep.x * 0.7, ep.y + 0.036, ep.z, 0.03], [...ep, 0.054], [...ep.clone().lerp(C, 0.5), 0.046], [...C, 0.04], [...C.clone().lerp(P, 0.5), 0.036], [...P, 0.027]], buste3, '#fff', { n: 20 });
     a.traits([suite(17, k => [0.95, k / 16 * Math.PI * 2])], '#ccc').traits([[[0.52, 0.6], [0.58, 1.2]], [[0.56, 0.5], [0.63, 1.1]]], '#666');
-    const m = main(buste3, P, v3(...d), '#fff', 1.05);
-    for (let i = 0; i < 4; i++) { const o = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8).scale(0.0042, 0.0085, 0.003), new THREE.MeshBasicMaterial({ color: SEMELLE })); place(o, m, -0.022 + i * 0.015, 0.113 - Math.abs(i - 1.5) * 0.006, s > 0 ? 0.0255 : 0.0255); }
+    const m = main(buste3, P, v3(...d), '#fff', 1.05); if (s > 0) m.scale.z *= -1; // dos de la main vers nous
+    for (let i = 0; i < 4; i++) { const o = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8).scale(0.0042, 0.0085, 0.003), new THREE.MeshBasicMaterial({ color: SEMELLE })); place(o, m, -0.022 + i * 0.015, 0.113 - Math.abs(i - 1.5) * 0.006, s > 0 ? 0.0165 : 0.0255); }
   }
   place(cou, buste3, 0, 1.375, 0.015); cou.scale.setScalar(1.14);
 }
