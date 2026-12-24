@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>muse</title>
+  <script>
+    // Avant l'heure, en ligne, cette adresse renvoie à l'accueil (sauf si l'accueil l'affiche lui-même, horloge simulée)
+    if (location.protocol !== 'file:' && window.top === window && new Date() < new Date('2026-12-24T20:00:00')) location.replace('../index.html');
+  </script>
+  <style>
+    @font-face { font-family: Limelight; src: url(vendor/limelight/Limelight-Regular.ttf); font-display: swap; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+    #scene, #voile { position: fixed; inset: 0; margin: auto; display: block; }
+    #voile { background: #000; opacity: 0; pointer-events: none; }
+    #poeme { position: fixed; inset: 0; margin: auto; width: min(100vw, 177.78vh); height: 100vh; pointer-events: none; container-type: size; }
+    #poeme div { position: absolute; left: 52%; right: 3%; top: 50%; transform: translateY(-50%); }
+    #poeme p { margin: 0 0 .75em; color: #fff; font: italic 2.15cqw/1.35 Georgia, 'Times New Roman', serif; text-shadow: 0 0 .6em #000, 0 0 .2em #000; opacity: 0; }
+    #poeme p.visible { opacity: 1; transition: opacity 1.8s; }
+    #poeme p.fort { font-size: 3cqw; margin-top: 1em; }
+    #poeme p.fort + p.fort { margin-top: 0; }
+    @media (max-aspect-ratio: 1/1) { #poeme div { left: 6%; right: 6%; top: auto; bottom: 6%; transform: none; } #poeme p { font-size: 4.4cqw; } #poeme p.fort { font-size: 5.6cqw; } }
+    #accueil { position: fixed; inset: 0; display: grid; place-items: center; }
+    #accueil[hidden], #revoir[hidden] { display: none; }
+    button { font-family: Limelight, Georgia, serif; color: #fff; background: #000; border: 1px solid #fff; cursor: pointer; }
+    button:hover { background: #2a2a2a; }
+    button:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+    #demarrer { padding: .7em 1.4em; font-size: clamp(1.1rem, 3vw, 1.8rem); letter-spacing: .08em; }
+    #revoir { position: fixed; right: 1rem; bottom: 1rem; padding: .5rem 1rem; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <canvas id="scene" role="img" aria-label="Une femme élégante attend dans un salon Art déco, dessinée en fil de fer"></canvas>
+  <div id="poeme"><div>
+    <p>La femme ultime qui me fascine, c'est toi</p>
+    <p>La femme absolue de beauté, c'est toi</p>
+    <p>La femme à l'intellect pétillant, c'est toi</p>
+    <p>Cela ne peut être qu'un amour fou</p>
+    <p>Celui que plus rien n'arrête</p>
+    <p class="fort">Marie, je t'aime</p>
+    <p class="fort">Bon Noël mon Amour</p>
+  </div></div>
+  <div id="voile"></div>
+  <button id="revoir" type="button" hidden>Revoir</button>
+  <div id="accueil"><button id="demarrer" type="button">Entrer</button></div>
+  <script src="rencontre.js"></script>
+</body>
+</html>

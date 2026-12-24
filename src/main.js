@@ -116,7 +116,17 @@
     });
   }
 
+  // La rencontre est une page autonome, affichée en plein écran.
+  function showFilm() {
+    const film = document.createElement('iframe');
+    film.src = 'rencontre/index.html' + (frozenT !== null ? `?t=${frozenT}` : '');
+    film.title = 'La rencontre';
+    film.className = 'film';
+    document.body.appendChild(film);
+  }
+
   async function show(oeuvre) {
+    if (oeuvre.scene === 'rencontre') { showFilm(); return; }
     $('date').textContent = formatDate(oeuvre.date);
     $('poem').innerHTML = '';
     for (const line of oeuvre.poem) {

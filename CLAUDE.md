@@ -23,4 +23,5 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Scène `lune` : `lune.js` (modèle du temps et dessin), `lune-son.js` (son).
 - Scène `train` : `train.js` (modèle du temps et dessin), `train-son.js` (son).
 - Scène `neige` : `neige.js` (modèle du temps et dessin), `neige-son.js` (son).
+- Scène `rencontre` : page autonome `rencontre/index.html`, affichée en plein écran par `main.js`. Source `rencontre/src/scene.js` (Three.js 0.188.0), compilée dans `rencontre/rencontre.js` : `esbuild rencontre/src/scene.js --bundle --format=iife --minify --charset=utf8 --outfile=rencontre/rencontre.js`.
 - `oeuvres/AAAA-MM-JJ/oeuvre.js` : ajoute l'œuvre à `Muse.oeuvres` ; chargé par `index.html`.
